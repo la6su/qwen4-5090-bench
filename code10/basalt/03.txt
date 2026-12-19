@@ -1,0 +1,37 @@
+def rrf(rankings, k, limit) -> list[str] | None:
+    from fractions import Fraction
+
+    if not isinstance(rankings, list):
+        return None
+    for item in rankings:
+        if not isinstance(item, list):
+            return None
+        for elem in item:
+            if not isinstance(elem, str):
+                return None
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        return None
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        return None
+
+    scores: dict[str, Fraction] = {}
+    first_seen: dict[str, int] = {}
+    flat_index = 0
+
+    for lst in rankings:
+        seen_in_list: set[str] = set()
+        for doc in lst:
+            if doc not in seen_in_list:
+                seen_in_list.add(doc)
+                rank = len(seen_in_list)
+                if doc not in scores:
+                    scores[doc] = Fraction(0)
+                    first_seen[doc] = flat_index
+                scores[doc] += Fraction(1, k + rank)
+            flat_index += 1
+
+    if not scores:
+        return []
+
+    sorted_docs = sorted(scores.keys(), key=lambda d: (-scores[d], first_seen[d]))
+    return sorted_docs[:limit]

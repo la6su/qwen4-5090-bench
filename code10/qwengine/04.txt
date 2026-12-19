@@ -1,0 +1,53 @@
+def pick_job(jobs, now) -> str | None:
+    if not isinstance(jobs, list):
+        return None
+    if isinstance(now, bool) or not isinstance(now, int):
+        return None
+
+    valid_kinds = {"failover", "interactive", "background"}
+    valid_statuses = {"queued", "running", "cancelled"}
+
+    state = {}
+    first_seen = {}
+
+    for event in jobs:
+        if not isinstance(event, dict):
+            return None
+        if set(event.keys()) != {"id", "kind", "status", "not_before"}:
+            return None
+        eid = event["id"]
+        if not isinstance(eid, str) or not eid:
+            return None
+        kind = event["kind"]
+        if not isinstance(kind, str) or kind not in valid_kinds:
+            return None
+        status = event["status"]
+        if not isinstance(status, str) or status not in valid_statuses:
+            return None
+        nb = event["not_before"]
+        if isinstance(nb, bool) or not isinstance(nb, int):
+            return None
+
+        if eid not in first_seen:
+            first_seen[eid] = len(first_seen)
+        state[eid] = (kind, status, nb)
+
+    priority = {"failover": 0, "interactive": 1, "background": 2}
+
+    best = None
+    best_priority = None
+    best_index = None
+
+    for eid, (kind, status, nb) in state.items():
+        if status != "queued":
+            continue
+        if nb > now:
+            continue
+        p = priority[kind]
+        idx = first_seen[eid]
+        if best is None or p < best_priority or (p == best_priority and idx < best_index):
+            best = eid
+            best_priority = p
+            best_index = idx
+
+    return best

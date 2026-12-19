@@ -1,0 +1,5 @@
+PASS valid example
+PASS wrong result
+PASS print at import
+PASS syntax error
+PASS file read

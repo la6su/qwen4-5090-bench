@@ -1,0 +1,102 @@
+def brief_time(iso) -> str | None:
+    import re
+    import json
+
+    if not isinstance(iso, str):
+        return None
+
+    pattern = r'^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(Z|[+-]\d{2}:\d{2})$'
+    m = re.match(pattern, iso)
+    if not m:
+        return None
+
+    year = int(m.group(1))
+    month = int(m.group(2))
+    day = int(m.group(3))
+    hour = int(m.group(4))
+    minute = int(m.group(5))
+    second = int(m.group(6))
+    tz_str = m.group(7)
+
+    if month < 1 or month > 12:
+        return None
+    if day < 1:
+        return None
+
+    def is_leap(y):
+        return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+
+    days_in_month = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    if month == 2 and is_leap(year):
+        max_day = 29
+    else:
+        max_day = days_in_month[month]
+    if day > max_day:
+        return None
+
+    if hour > 23 or minute > 59 or second > 59:
+        return None
+
+    if tz_str == 'Z':
+        offset_hours = 0
+        offset_minutes = 0
+    else:
+        sign = 1 if tz_str[0] == '+' else -1
+        off_h = int(tz_str[1:3])
+        off_m = int(tz_str[4:6])
+        if off_h > 23 or off_m > 59:
+            return None
+        offset_hours = sign * off_h
+        offset_minutes = sign * off_m
+
+    total_offset_seconds = offset_hours * 3600 + offset_minutes * 60
+
+    input_epoch = year * 365 + (month - 1) * 30 + day  # rough, we'll compute properly
+    # Let's compute total seconds from a reference point
+    # Use a simple day count approach
+
+    def days_from_civil(y, m, d):
+        """Days since a fixed epoch (e.g., 0001-01-01) using Howard Hinnant's algorithm."""
+        y_adj = y - (m <= 2)
+        era = (y_adj if y_adj >= 0 else y_adj - 399) // 400
+        yoe = y_adj - era * 400
+        mp = (m + 9) % 12
+        doy = (153 * mp + 2) // 5 + d - 1
+        doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+        return era * 146097 + doe - 719468
+
+    def civil_from_days(z):
+        z += 719468
+        era = (z if z >= 0 else z - 146096) // 146097
+        doe = z - era * 146097
+        yoe = (doe - doe // 4 + doe // 100 - doe // 400) // 365
+        y = yoe + era * 400
+        doy = doe - (365 * yoe + yoe // 4 - yoe // 100)
+        mp = (5 * doy + 2) // 153
+        d = doy - (153 * mp + 2) // 5 + 1
+        m = mp + (3 if mp < 10 else -9)
+        y += (m <= 2)
+        return y, m, d
+
+    MSK_OFFSET = 3 * 3600  # UTC+3 in seconds
+
+    input_local_seconds = hour * 3600 + minute * 60 + second
+    input_utc_seconds = input_epoch - total_offset_seconds  # not used directly
+
+    # Compute input time as seconds since epoch (1970-01-01T00:00:00Z)
+    day_count = days_from_civil(year, month, day)
+    input_utc_epoch = day_count * 86400 + hour * 3600 + minute * 60 + second - total_offset_seconds
+
+    # MSK noon on the input date in UTC epoch
+    msk_noon_day_epoch = day_count * 86400 + 12 * 3600 - MSK_OFFSET
+
+    if input_utc_epoch < msk_noon_day_epoch:
+        # Today's MSK noon is strictly in the future
+        result_day = day_count
+    else:
+        # Today's MSK noon is not strictly future, go to next day
+        result_day = day_count + 1
+
+    result_year, result_month, result_day = civil_from_days(result_day)
+
+    return f"{result_year:04d}-{result_month:02d}-{result_day:02d}T12:00:00+03:00"

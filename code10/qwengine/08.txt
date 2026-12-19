@@ -1,0 +1,53 @@
+```python
+import json
+import hashlib
+import re
+import os
+
+
+def verify_manifest(path) -> list[str]:
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception:
+        return ['!manifest']
+
+    if not isinstance(data, dict):
+        return ['!manifest']
+
+    hex64 = re.compile(r'^[0-9a-fA-F]{64}$')
+    problems = []
+
+    for key, value in data.items():
+        # Check key validity
+        if (key == '' or key.startswith('/') or '\\' in key
+                or any(seg == '..' for seg in key.split('/'))):
+            problems.append(key)
+            continue
+
+        # Check value validity
+        if not isinstance(value, str) or not hex64.match(value):
+            problems.append(key)
+            continue
+
+        # Read file and compute hash
+        try:
+            with open(key, 'rb') as f:
+                content = f.read()
+        except Exception:
+            problems.append(key)
+            continue
+
+        try:
+            content.decode('utf-8')
+        except Exception:
+            problems.append(key)
+            continue
+
+        digest = hashlib.sha256(content).hexdigest()
+        if digest.lower() != value.lower():
+            problems.append(key)
+
+    problems.sort()
+    return problems
+```

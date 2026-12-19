@@ -1,0 +1,84 @@
+```python
+import unicodedata
+import re
+
+
+def wikilinks(text: str) -> list[str]:
+    lines = text.split('\n')
+    in_code_block = False
+    results = []
+    seen = set()
+
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith('```'):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block:
+            continue
+
+        pos = 0
+        while pos < len(line):
+            start = line.find('[[', pos)
+            if start == -1:
+                break
+            end = line.find(']]', start + 2)
+            if end == -1:
+                break
+            inner = line[start + 2:end]
+            pos = end + 2
+
+            if '[' in inner or ']' in inner:
+                continue
+
+            if '\\' in inner:
+                continue
+
+            inner_stripped = inner.strip()
+            if not inner_stripped:
+                continue
+
+            pipe_idx = inner_stripped.find('|')
+            if pipe_idx != -1:
+                canonical = inner_stripped[:pipe_idx]
+            else:
+                canonical = inner_stripped
+
+            canonical = unicodedata.normalize('NFC', canonical)
+
+            if '\\' in canonical:
+                continue
+
+            hash_idx = canonical.find('#')
+            if hash_idx != -1:
+                path = canonical[:hash_idx].strip()
+                anchor = canonical[hash_idx + 1:].strip()
+            else:
+                path = canonical.strip()
+                anchor = ''
+
+            if path.lower().endswith('.md'):
+                path = path[:-3]
+
+            if not path:
+                continue
+
+            if not path.startswith('Проекты/'):
+                continue
+
+            segments = path.split('/')
+            if any(seg == '' or seg == '..' for seg in segments):
+                continue
+
+            if anchor:
+                norm_name = path + '#' + anchor
+            else:
+                norm_name = path
+
+            key = norm_name.casefold()
+            if key not in seen:
+                seen.add(key)
+                results.append(norm_name)
+
+    return results
+```

@@ -1,0 +1,53 @@
+```python
+import json
+
+
+def gpu_rollup(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+    except (OSError, Exception):
+        return None
+
+    if content.startswith("\ufeff"):
+        content = content[1:]
+
+    last_by_id = {}
+
+    for line in content.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            obj = json.loads(stripped)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if not isinstance(obj, dict):
+            continue
+
+        rec_id = obj.get("id")
+        if not isinstance(rec_id, str) or rec_id == "":
+            continue
+
+        status = obj.get("status")
+        if not isinstance(status, str):
+            continue
+
+        duration = obj.get("duration_ms")
+        if isinstance(duration, bool):
+            continue
+        if not isinstance(duration, int):
+            continue
+
+        last_by_id[rec_id] = (status, duration)
+
+    count = len(last_by_id)
+    statuses = {}
+    total_ms = 0
+    for status, duration in last_by_id.values():
+        statuses[status] = statuses.get(status, 0) + 1
+        if status == "done":
+            total_ms += duration
+
+    return {"count": count, "statuses": statuses, "total_ms": total_ms}
+```

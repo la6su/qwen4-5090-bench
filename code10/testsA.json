@@ -1,0 +1,858 @@
+{
+  "01": [
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            },
+            {
+              "id": "basalt",
+              "alias": "q4-balanced",
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "basalt"
+    },
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": "q4-compact",
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            },
+            {
+              "id": "basalt",
+              "alias": "q4-bad",
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "compact"
+    },
+    {
+      "args": [
+        {
+          "gate": false,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            },
+            {
+              "id": "basalt",
+              "alias": "q4-balanced",
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "compact"
+    },
+    {
+      "args": [
+        {
+          "gate": false,
+          "routes": [
+            {
+              "id": "basalt",
+              "alias": "q4-balanced",
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "unavailable"
+    },
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": null,
+              "loaded": "true",
+              "gpu_busy": false,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "unavailable"
+    },
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": "yes",
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "unavailable"
+    },
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            },
+            {
+              "id": "basalt",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": true,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "compact"
+    },
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "compact",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": true,
+              "enabled": true
+            },
+            {
+              "id": "basalt",
+              "alias": "q4-balanced",
+              "loaded": true,
+              "gpu_busy": true,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "gpu_busy"
+    },
+    {
+      "args": [
+        {
+          "gate": true,
+          "routes": [
+            {
+              "id": "Compact",
+              "alias": null,
+              "loaded": true,
+              "gpu_busy": false,
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "expected": "unavailable"
+    },
+    {
+      "args": [
+        {
+          "gate": 1,
+          "routes": []
+        }
+      ],
+      "expected": "unavailable"
+    }
+  ],
+  "02": [
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall atlas"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "atlas"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall q4-lab"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "q4-lab"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall Homelab Search"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "Homelab Search"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall a"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "a"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "query": "recall atlas"
+                }
+              }
+            ]
+          }
+        },
+        "atlas"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall atlas",
+                    "limit": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "atlas"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall alpha"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "beta"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall atlas"
+                  }
+                }
+              },
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall atlas"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "atlas"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "mcp__macmcp__call_mac_tool",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall atla\u0000s"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "atla\u0000s"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        {
+          "tool_call": {
+            "calls": [
+              {
+                "name": "",
+                "arguments": {
+                  "server": "homelab",
+                  "tool": "project_search",
+                  "arguments": {
+                    "query": "recall atlas"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "atlas"
+      ],
+      "expected": false
+    }
+  ],
+  "03": [
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "c",
+            "a"
+          ]
+        ],
+        60,
+        2
+      ],
+      "expected": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b",
+            "b",
+            "c"
+          ]
+        ],
+        1,
+        4
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ]
+        ],
+        2,
+        2
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "m",
+            "n",
+            "o",
+            "p"
+          ]
+        ],
+        1,
+        2
+      ],
+      "expected": [
+        "m",
+        "n"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "q",
+            "r"
+          ]
+        ],
+        5,
+        10
+      ],
+      "expected": [
+        "q",
+        "r"
+      ]
+    },
+    {
+      "args": [
+        [],
+        60,
+        5
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          [
+            "a"
+          ],
+          3
+        ],
+        10,
+        5
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          [
+            "p",
+            "q"
+          ],
+          [
+            "q",
+            "r"
+          ]
+        ],
+        1,
+        3
+      ],
+      "expected": [
+        "q",
+        "p",
+        "r"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        0,
+        5
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        10,
+        -3
+      ],
+      "expected": null
+    }
+  ],
+  "04": [
+    {
+      "args": [
+        [
+          {
+            "id": "j1",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          },
+          {
+            "id": "j2",
+            "kind": "failover",
+            "status": "queued",
+            "not_before": 0
+          },
+          {
+            "id": "j3",
+            "kind": "interactive",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        100
+      ],
+      "expected": "j2"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jx",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          },
+          {
+            "id": "jx",
+            "kind": "failover",
+            "status": "queued",
+            "not_before": 0
+          },
+          {
+            "id": "jy",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        0
+      ],
+      "expected": "jx"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "ja",
+            "kind": "failover",
+            "status": "queued",
+            "not_before": 0
+          },
+          {
+            "id": "ja",
+            "kind": "failover",
+            "status": "cancelled",
+            "not_before": 0
+          },
+          {
+            "id": "jb",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        0
+      ],
+      "expected": "jb"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jc",
+            "kind": "interactive",
+            "status": "cancelled",
+            "not_before": 0
+          },
+          {
+            "id": "jc",
+            "kind": "interactive",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        5
+      ],
+      "expected": "jc"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jd",
+            "kind": "failover",
+            "status": "running",
+            "not_before": 0
+          },
+          {
+            "id": "je",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        0
+      ],
+      "expected": "je"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jf",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 50
+          }
+        ],
+        50
+      ],
+      "expected": "jf"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jg",
+            "kind": "failover",
+            "status": "queued",
+            "not_before": 200
+          },
+          {
+            "id": "jh",
+            "kind": "interactive",
+            "status": "queued",
+            "not_before": 10
+          }
+        ],
+        100
+      ],
+      "expected": "jh"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "job-b",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          },
+          {
+            "id": "job-a",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        0
+      ],
+      "expected": "job-b"
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jz",
+            "kind": "background",
+            "status": "queued",
+            "not_before": 0
+          }
+        ],
+        true
+      ],
+      "expected": null
+    }
+  ],
+  "05": [
+    {
+      "args": [
+        "2027-03-10T08:00:00Z"
+      ],
+      "expected": "2027-03-10T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2027-03-10T10:00:00+03:00"
+      ],
+      "expected": "2027-03-10T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2027-03-10T09:00:00Z"
+      ],
+      "expected": "2027-03-11T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2027-12-31T20:00:00+03:00"
+      ],
+      "expected": "2028-01-01T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2027-12-31T06:00:00Z"
+      ],
+      "expected": "2027-12-31T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2027-02-28T13:00:00+03:00"
+      ],
+      "expected": "2027-03-01T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2028-02-29T10:00:00Z"
+      ],
+      "expected": "2028-03-01T12:00:00+03:00"
+    },
+    {
+      "args": [
+        "2027-03-10T08:00:00"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "2027-02-30T08:00:00Z"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "expected": null
+    }
+  ]
+}

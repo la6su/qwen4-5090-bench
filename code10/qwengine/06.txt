@@ -1,0 +1,57 @@
+import re
+import unicodedata
+
+
+def wikilinks(text: str) ->list[str]:
+    lines = text.split('\n')
+    in_code_block = False
+    link_pattern = re.compile(r'\[\[([^\[\]]*)\]\]')
+    seen_casefold: set[str] = set()
+    result: list[str] = []
+
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith('```'):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block:
+            continue
+        for match in link_pattern.finditer(line):
+            raw = match.group(1)
+            if '\\' in raw:
+                continue
+            pipe_pos = raw.find('|')
+            if pipe_pos != -1:
+                canonical_raw = raw[:pipe_pos]
+            else:
+                canonical_raw = raw
+            canonical_raw = unicodedata.normalize('NFC', canonical_raw)
+            canonical_raw = canonical_raw.strip()
+            if not canonical_raw:
+                continue
+            hash_pos = canonical_raw.find('#')
+            if hash_pos != -1:
+                path = canonical_raw[:hash_pos].strip()
+                anchor = canonical_raw[hash_pos + 1:].strip()
+            else:
+                path = canonical_raw.strip()
+                anchor = ''
+            if path.lower().endswith('.md'):
+                path = path[:-3]
+            if not path:
+                continue
+            segments = path.split('/')
+            if any(seg == '' or seg == '..' for seg in segments):
+                continue
+            if not path.startswith('Проекты/'):
+                continue
+            if anchor:
+                canonical = path + '#' + anchor
+            else:
+                canonical = path
+            cf = canonical.casefold()
+            if cf not in seen_casefold:
+                seen_casefold.add(cf)
+                result.append(canonical)
+
+    return result

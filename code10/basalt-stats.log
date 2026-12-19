@@ -1,0 +1,11 @@
+[server] s1 done  pp=48/0c 0.9s  tg=4 330.6t/s acc=100% dl=2.0  ttft=0.9s  end=stop
+[server] s1 done  pp=855/0c 0.1s 8036t/s  tg=419 1092.9t/s acc=85% dl=5.8  ttft=0.1s  end=stop
+[server] s1 done  pp=970/0c 0.1s 9291t/s  tg=365 1247.9t/s acc=92% dl=7.0  ttft=0.1s  end=stop
+[server] s1 done  pp=554/0c 0.1s 6691t/s  tg=302 1018.2t/s acc=78% dl=5.5  ttft=0.1s  end=stop
+[server] s1 done  pp=537/0c 0.1s 6746t/s  tg=434 1167.6t/s acc=90% dl=6.4  ttft=0.1s  end=stop
+[server] s1 done  pp=626/0c 0.1s 7400t/s  tg=742 999.3t/s acc=80% dl=5.3  ttft=0.1s  end=stop
+[server] s1 done  pp=567/0c 0.1s 6774t/s  tg=482 948.4t/s acc=75% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=488/0c 0.1s  tg=328 1116.8t/s acc=86% dl=6.1  ttft=0.1s  end=stop
+[server] s1 done  pp=518/0c 0.1s 6632t/s  tg=311 1029.8t/s acc=82% dl=5.6  ttft=0.1s  end=stop
+[server] s1 done  pp=588/0c 0.1s 7042t/s  tg=290 1174.6t/s acc=88% dl=6.4  ttft=0.1s  end=stop
+[server] s1 done  pp=612/0c 0.1s 7472t/s  tg=590 1152.3t/s acc=89% dl=6.3  ttft=0.1s  end=stop

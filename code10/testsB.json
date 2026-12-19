@@ -1,0 +1,398 @@
+{
+  "06": [
+    {
+      "args": ["[[Проекты/Идея]] и текст [[Проекты/Заметка]]"],
+      "expected": ["Проекты/Идея", "Проекты/Заметка"]
+    },
+    {
+      "args": ["[[Проекты/Идея|название]]"],
+      "expected": ["Проекты/Идея"]
+    },
+    {
+      "args": ["[[Проекты/Заметка#Раздел 1|Раздел]]"],
+      "expected": ["Проекты/Заметка#Раздел 1"]
+    },
+    {
+      "args": ["[[Проекты/Заметка.MD]]"],
+      "expected": ["Проекты/Заметка"]
+    },
+    {
+      "args": ["[[Проекты/е\u0308лки|ёлки]]"],
+      "expected": ["Проекты/ёлки"]
+    },
+    {
+      "args": ["[[Проекты/Идея]] [[Проекты/ИДЕЯ]] [[проекты/Идея]]"],
+      "expected": ["Проекты/Идея"]
+    },
+    {
+      "args": ["до\n```\n[[Проекты/Секрет]]\n```\nпосле [[Проекты/Ок]]"],
+      "expected": ["Проекты/Ок"]
+    },
+    {
+      "args": ["[[Проекты/../секрет]] [[Проекты/]] [[Проекты//двойной]] [[Проекты/ок]]"],
+      "expected": ["Проекты/ок"]
+    },
+    {
+      "args": ["[[Проекты\\Идея]] [[Другое/Идея]] [[Идея]]"],
+      "expected": []
+    },
+    {
+      "args": ["a [[Проекты/Б]] [[Проекты/А#H|d]] [[ ]] [[Проекты/Б]]"],
+      "expected": ["Проекты/Б", "Проекты/А#H"]
+    }
+  ],
+  "07": [
+    {
+      "files": {
+        "a.jsonl": "{\"id\":\"t1\",\"status\":\"done\",\"duration_ms\":100}\n{\"id\":\"t2\",\"status\":\"running\",\"duration_ms\":0}\n{\"id\":\"t3\",\"status\":\"failed\",\"duration_ms\":50}\n{\"id\":\"t4\",\"status\":\"done\",\"duration_ms\":25}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 4, "statuses": {"done": 2, "running": 1, "failed": 1}, "total_ms": 125}
+    },
+    {
+      "files": {
+        "a.jsonl": "{\"id\":\"t1\",\"status\":\"done\",\"duration_ms\":100}\n{\"id\":\"t2\",\"status\":\"running\",\"duration_ms\":5}\n{\"id\":\"t1\",\"status\":\"failed\",\"duration_ms\":10}\n{\"id\":\"t1\",\"status\":\"done\",\"duration_ms\":200}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 2, "statuses": {"done": 1, "running": 1}, "total_ms": 200}
+    },
+    {
+      "files": {
+        "a.jsonl": "не json\n[1,2]\n\"строка\"\n5\nnull\n{\"id\":\"v\",\"status\":\"done\",\"duration_ms\":3}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 1, "statuses": {"done": 1}, "total_ms": 3}
+    },
+    {
+      "files": {
+        "a.jsonl": "{\"id\":\"a\"}\n{\"id\":\"b\",\"status\":\"done\"}\n{\"id\":\"\",\"status\":\"done\",\"duration_ms\":1}\n{\"id\":\"c\",\"status\":5,\"duration_ms\":1}\n{\"id\":7,\"status\":\"done\",\"duration_ms\":1}\n{\"id\":\"d\",\"status\":\"done\",\"duration_ms\":1.5}\n{\"id\":\"e\",\"status\":\"ok\",\"duration_ms\":2}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 1, "statuses": {"ok": 1}, "total_ms": 0}
+    },
+    {
+      "files": {
+        "a.jsonl": "{\"id\":\"b\",\"status\":\"done\",\"duration_ms\":true}\n{\"id\":\"c\",\"status\":\"done\",\"duration_ms\":false}\n{\"id\":\"d\",\"status\":\"done\",\"duration_ms\":\"10\"}\n{\"id\":\"e\",\"status\":\"done\",\"duration_ms\":null}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 0, "statuses": {}, "total_ms": 0}
+    },
+    {
+      "files": {
+        "a.jsonl": "\ufeff{\"id\":\"x\",\"status\":\"done\",\"duration_ms\":8}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 1, "statuses": {"done": 1}, "total_ms": 8}
+    },
+    {
+      "files": {
+        "a.jsonl": "\n   \n\t\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 0, "statuses": {}, "total_ms": 0}
+    },
+    {
+      "files": {},
+      "args": ["нет-такого.jsonl"],
+      "expected": null
+    },
+    {
+      "files": {
+        "a.jsonl": "{\"id\":\"n\",\"status\":\"failed\",\"duration_ms\":-5}\n{\"id\":\"z\",\"status\":\"DONE\",\"duration_ms\":9}\n{\"id\":\"g\",\"status\":\"done\",\"duration_ms\":0}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 3, "statuses": {"failed": 1, "DONE": 1, "done": 1}, "total_ms": 0}
+    },
+    {
+      "files": {
+        "a.jsonl": "{\"id\":\"x\",\"status\":\"done\",\"duration_ms\":7,\"extra\":true,\"gpu\":\"0\"}\n{\"id\":\"x\",\"status\":\"failed\",\"duration_ms\":1}\n{\"id\":\"y\",\"status\":\"done\",\"duration_ms\":3}\n"
+      },
+      "args": ["a.jsonl"],
+      "expected": {"count": 2, "statuses": {"failed": 1, "done": 1}, "total_ms": 3}
+    }
+  ],
+  "08": [
+    {
+      "files": {
+        "manifest.json": "{\"a.txt\":\"647d6340949f31f15dd8c75cfbb55c087e0d3cbcf31844e3af05def6051d077e\",\"b.txt\":\"1a970628f787d5dad860ce01d83f3dde092daaaae5152f9eae7abb4993e471ca\",\"c.txt\":\"f7774c6ca556b17cf99eba196c7e675a8394d5ae1f61050ec4bbb569432398e5\"}",
+        "a.txt": "привет\n",
+        "b.txt": "другое\n",
+        "c.txt": "регистр\n"
+      },
+      "args": ["manifest.json"],
+      "expected": []
+    },
+    {
+      "files": {
+        "manifest.json": "{\"b.txt\":\"647d6340949f31f15dd8c75cfbb55c087e0d3cbcf31844e3af05def6051d077e\"}",
+        "b.txt": "другое\n"
+      },
+      "args": ["manifest.json"],
+      "expected": ["b.txt"]
+    },
+    {
+      "files": {
+        "manifest.json": "{\"c.txt\":\"f7774c6ca556b17cf99eba196c7e675a8394d5ae1f61050ec4bbb569432398e5\",\"d.txt\":\"647d6340949f31f15dd8c75cfbb55c087e0d3cbcf31844e3af05def6051d077e\"}",
+        "c.txt": "регистр\n"
+      },
+      "args": ["manifest.json"],
+      "expected": ["d.txt"]
+    },
+    {
+      "files": {
+        "manifest.json": "{\"../x.txt\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"/etc/passwd\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"win\\\\path.txt\":\"0000000000000000000000000000000000000000000000000000000000000000\"}"
+      },
+      "args": ["manifest.json"],
+      "expected": ["../x.txt", "/etc/passwd", "win\\path.txt"]
+    },
+    {
+      "files": {
+        "manifest.json": "{}"
+      },
+      "args": ["manifest.json"],
+      "expected": []
+    },
+    {
+      "files": {},
+      "args": ["манифест.json"],
+      "expected": ["!manifest"]
+    },
+    {
+      "files": {
+        "манифест.json": "не json"
+      },
+      "args": ["манифест.json"],
+      "expected": ["!manifest"]
+    },
+    {
+      "files": {
+        "manifest.json": "{\"a.txt\":\"короткий\",\"b.txt\":123,\"c.txt\":\"f7774c6ca556b17cf99eba196c7e675a8394d5ae1f61050ec4bbb569432398e5\"}",
+        "a.txt": "привет\n",
+        "c.txt": "регистр\n"
+      },
+      "args": ["manifest.json"],
+      "expected": ["a.txt", "b.txt"]
+    },
+    {
+      "files": {
+        "manifest.json": "{\"z.txt\":\"647d6340949f31f15dd8c75cfbb55c087e0d3cbcf31844e3af05def6051d077e\",\"a.txt\":\"647d6340949f31f15dd8c75cfbb55c087e0d3cbcf31844e3af05def6051d077e\",\"../y\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+        "z.txt": "зет\n",
+        "a.txt": "привет\n"
+      },
+      "args": ["manifest.json"],
+      "expected": ["../y", "z.txt"]
+    },
+    {
+      "files": {
+        "manifest.json": "{\"c.txt\":\"F7774C6CA556B17CF99EBA196C7E675A8394D5AE1F61050EC4BBB569432398E5\"}",
+        "c.txt": "регистр\n"
+      },
+      "args": ["manifest.json"],
+      "expected": []
+    }
+  ],
+  "09": [
+    {
+      "args": [[{"start": 0, "end": 10}, {"start": 5, "end": 12}], 0],
+      "expected": [[0, 12]]
+    },
+    {
+      "args": [[{"start": 0, "end": 20}, {"start": 5, "end": 8}], 0],
+      "expected": [[0, 20]]
+    },
+    {
+      "args": [[{"track": "a", "start": 10, "end": 15}, {"track": "b", "start": 0, "end": 5}, {"track": "a", "start": 4, "end": 6}], 0],
+      "expected": [[0, 6], [10, 15]]
+    },
+    {
+      "args": [[{"start": 0, "end": 5}, {"start": 5, "end": 10}], 0],
+      "expected": [[0, 10]]
+    },
+    {
+      "args": [[{"start": 0, "end": 5}, {"start": 8, "end": 10}], 3],
+      "expected": [[0, 10]]
+    },
+    {
+      "args": [[{"start": 0.0, "end": 5.0}, {"start": 8.0, "end": 10.0}], 2.5],
+      "expected": [[0.0, 5.0], [8.0, 10.0]]
+    },
+    {
+      "args": [[{"start": 5, "end": 5}, {"start": 7, "end": 3}, {"start": true, "end": 9}, "текст", {"start": 2, "end": 6}, {"start": 0, "end": 4}], 0],
+      "expected": [[0, 6]]
+    },
+    {
+      "args": [[{"start": 0, "end": 1}], -1],
+      "expected": []
+    },
+    {
+      "args": [[{"start": 0, "end": 1}], true],
+      "expected": []
+    },
+    {
+      "args": [[], 5],
+      "expected": []
+    }
+  ],
+  "10": [
+    {
+      "args": [
+        [
+          {"role": "system", "content": "правила"},
+          {"role": "user", "content": "вопрос"},
+          {"role": "assistant", "content": "ответ"}
+        ],
+        100
+      ],
+      "expected": [
+        {"role": "system", "content": "правила"},
+        {"role": "user", "content": "вопрос"},
+        {"role": "assistant", "content": "ответ"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "system", "content": "с"},
+          {"role": "user", "content": "старый1"},
+          {"role": "assistant", "content": "ответ1"},
+          {"role": "user", "content": "старый2"},
+          {"role": "assistant", "content": "ответ2"},
+          {"role": "user", "content": "новый"},
+          {"role": "assistant", "content": "длинный ответ"}
+        ],
+        10
+      ],
+      "expected": [
+        {"role": "system", "content": "с"},
+        {"role": "user", "content": "новый"},
+        {"role": "assistant", "content": "длинный ответ"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "system", "content": "s"},
+          {"role": "user", "content": "q"},
+          {"role": "assistant", "content": "a1"},
+          {"role": "tool", "content": "t"},
+          {"role": "assistant", "content": "a2"}
+        ],
+        100
+      ],
+      "expected": [
+        {"role": "system", "content": "s"},
+        {"role": "user", "content": "q"},
+        {"role": "assistant", "content": "a1"},
+        {"role": "tool", "content": "t"},
+        {"role": "assistant", "content": "a2"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "user", "content": "u1"},
+          {"role": "assistant", "content": "a1"},
+          {"role": "user", "content": "u2"},
+          {"role": "user", "content": "u3"}
+        ],
+        100
+      ],
+      "expected": [
+        {"role": "user", "content": "u1"},
+        {"role": "assistant", "content": "a1"},
+        {"role": "user", "content": "u3"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "system", "content": "s"},
+          {"role": "user", "content": "один"},
+          {"role": "assistant", "content": "один"},
+          {"role": "user", "content": "два"},
+          {"role": "assistant", "content": "два"},
+          {"role": "user", "content": "три"},
+          {"role": "assistant", "content": "три"},
+          {"role": "user", "content": "cur"},
+          {"role": "assistant", "content": "cur"}
+        ],
+        15
+      ],
+      "expected": [
+        {"role": "system", "content": "s"},
+        {"role": "user", "content": "три"},
+        {"role": "assistant", "content": "три"},
+        {"role": "user", "content": "cur"},
+        {"role": "assistant", "content": "cur"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "system", "content": "s"},
+          {"role": "user", "content": "h1"},
+          {"role": "assistant", "content": "r1"},
+          {"role": "user", "content": "q"},
+          {"role": "assistant", "content": "a"}
+        ],
+        7
+      ],
+      "expected": [
+        {"role": "system", "content": "s"},
+        {"role": "user", "content": "h1"},
+        {"role": "assistant", "content": "r1"},
+        {"role": "user", "content": "q"},
+        {"role": "assistant", "content": "a"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "admin", "content": "x"},
+          {"role": "user", "content": 5},
+          "строка",
+          {"role": "user", "content": "привет"},
+          {"content": "без роли"}
+        ],
+        100
+      ],
+      "expected": [
+        {"role": "user", "content": "привет"}
+      ]
+    },
+    {
+      "args": [
+        [{"role": "system", "content": "s"}],
+        true
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {"role": "system", "content": "s"},
+          {"role": "assistant", "content": "a"}
+        ],
+        0
+      ],
+      "expected": [
+        {"role": "system", "content": "s"}
+      ]
+    },
+    {
+      "args": [
+        [
+          {"role": "user", "content": "q"},
+          {"role": "system", "content": "s"},
+          {"role": "assistant", "content": "a"}
+        ],
+        100
+      ],
+      "expected": [
+        {"role": "system", "content": "s"},
+        {"role": "user", "content": "q"},
+        {"role": "assistant", "content": "a"}
+      ]
+    }
+  ]
+}

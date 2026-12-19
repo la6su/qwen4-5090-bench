@@ -1,0 +1,11 @@
+2026-12-19 20:44:15.533 info [qwengine-serve] request 1 done prompt=48 reused=0 completion=4 reasoning=0 tool_calls=0 ttft=0.027s prefill=0.027s decode=544.3 tok/s spec=4/7 total=0.034s
+2026-12-19 20:44:15.943 info [qwengine-serve] request 2 done prompt=855 reused=0 completion=463 reasoning=0 tool_calls=0 ttft=0.057s prefill=0.057s decode=1318.2 tok/s spec=388/486 total=0.409s
+2026-12-19 20:44:16.281 info [qwengine-serve] request 3 done prompt=970 reused=0 completion=363 reasoning=0 tool_calls=0 ttft=0.088s prefill=0.054s decode=1458.5 tok/s spec=312/358 total=0.337s
+2026-12-19 20:44:16.607 info [qwengine-serve] request 4 done prompt=554 reused=0 completion=306 reasoning=0 tool_calls=0 ttft=0.074s prefill=0.041s decode=1224.1 tok/s spec=253/351 total=0.325s
+2026-12-19 20:44:16.983 info [qwengine-serve] request 5 done prompt=537 reused=0 completion=418 reasoning=0 tool_calls=0 ttft=0.069s prefill=0.038s decode=1365.4 tok/s spec=351/428 total=0.375s
+2026-12-19 20:44:18.248 info [qwengine-serve] request 6 done prompt=626 reused=0 completion=1270 reasoning=0 tool_calls=0 ttft=0.072s prefill=0.042s decode=1064.8 tok/s spec=986/1408 total=1.264s
+2026-12-19 20:44:18.721 info [qwengine-serve] request 7 done prompt=567 reused=0 completion=419 reasoning=0 tool_calls=0 ttft=0.075s prefill=0.040s decode=1057.1 tok/s spec=329/529 total=0.471s
+2026-12-19 20:44:19.044 info [qwengine-serve] request 8 done prompt=488 reused=0 completion=340 reasoning=0 tool_calls=0 ttft=0.067s prefill=0.036s decode=1333.6 tok/s spec=286/362 total=0.323s
+2026-12-19 20:44:19.355 info [qwengine-serve] request 9 done prompt=518 reused=0 completion=311 reasoning=0 tool_calls=0 ttft=0.067s prefill=0.037s decode=1281.2 tok/s spec=257/329 total=0.310s
+2026-12-19 20:44:19.616 info [qwengine-serve] request 10 done prompt=588 reused=0 completion=287 reasoning=0 tool_calls=0 ttft=0.068s prefill=0.039s decode=1499.1 tok/s spec=245/277 total=0.260s
+2026-12-19 20:44:20.121 info [qwengine-serve] request 11 done prompt=612 reused=0 completion=566 reasoning=0 tool_calls=0 ttft=0.071s prefill=0.041s decode=1311.3 tok/s spec=472/602 total=0.503s
