@@ -1,0 +1,19 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen4-35b-a3b-qengine",
+      "object": "model",
+      "owned_by": "qengine",
+      "input_modalities": [
+        "text"
+      ],
+      "max_model_len": 262144,
+      "max_num_seqs": 16,
+      "max_prompt_tokens": 262140,
+      "max_output_tokens": null,
+      "kv_pool_tokens": 262144,
+      "kv_cache": "vram"
+    }
+  ]
+}

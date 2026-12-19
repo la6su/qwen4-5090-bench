@@ -1,0 +1,127 @@
+```python
+import re
+import json
+from datetime import datetime, timedelta, timezone
+
+
+def _is_leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+def _days_in_month(year, month):
+    if month in (1, 3, 5, 7, 8, 10, 12):
+        return 31
+    elif month in (4, 6, 9, 11):
+        return 30
+    elif month == 2:
+        return 29 if _is_leap(year) else 28
+    return 0
+
+
+def _validate_date(year, month, day):
+    if month < 1 or month > 12:
+        return False
+    if day < 1 or day > _days_in_month(year, month):
+        return False
+    return True
+
+
+def _add_one_day(year, month, day):
+    day += 1
+    if day > _days_in_month(year, month):
+        day = 1
+        month += 1
+        if month > 12:
+            month = 1
+            year += 1
+    return year, month, day
+
+
+def brief_time(iso) -> str | None:
+    if not isinstance(iso, str):
+        return None
+
+    pattern = r'^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(Z|[+-]\d{2}:\d{2})$'
+    m = re.match(pattern, iso)
+    if not m:
+        return None
+
+    year = int(m.group(1))
+    month = int(m.group(2))
+    day = int(m.group(3))
+    hour = int(m.group(4))
+    minute = int(m.group(5))
+    second = int(m.group(6))
+    tz_str = m.group(7)
+
+    if not _validate_date(year, month, day):
+        return None
+    if hour > 23 or minute > 59 or second > 59:
+        return None
+
+    if tz_str == 'Z':
+        offset_hours = 0
+        offset_minutes = 0
+    else:
+        sign = 1 if tz_str[0] == '+' else -1
+        offset_hours = int(tz_str[1:3])
+        offset_minutes = int(tz_str[4:6])
+        if offset_hours > 23 or offset_minutes > 59:
+            return None
+
+    offset_total_minutes = sign * (offset_hours * 60 + offset_minutes)
+
+    # Convert input time to UTC seconds
+    input_total_seconds = (
+        hour * 3600 + minute * 60 + second - offset_total_minutes * 60
+    )
+
+    # Moscow is UTC+3, so noon MSK = 12:00 - 3:00 = 09:00 UTC
+    # We need to find the first noon MSK strictly after the input moment.
+    # Work in terms of "days since epoch" conceptually, but simpler:
+    # Convert input to MSK local time, then find next noon MSK.
+
+    # Input in MSK: add 3 hours, subtract offset
+    msk_total_seconds = input_total_seconds + 3 * 3600
+
+    # Normalize to get MSK date and time
+    # We need to handle day rollovers
+    extra_days = 0
+    while msk_total_seconds < 0:
+        msk_total_seconds += 86400
+        extra_days -= 1
+    while msk_total_seconds >= 86400:
+        msk_total_seconds -= 86400
+        extra_days += 1
+
+    # Now adjust the date by extra_days
+    y, mo, d = year, month, day
+    if extra_days > 0:
+        for _ in range(extra_days):
+            y, mo, d = _add_one_day(y, mo, d)
+    elif extra_days < 0:
+        for _ in range(-extra_days):
+            d -= 1
+            if d < 1:
+                mo -= 1
+                if mo < 1:
+                    mo = 12
+                    y -= 1
+                d = _days_in_month(y, mo)
+
+    msk_hour = msk_total_seconds // 3600
+    msk_minute = (msk_total_seconds % 3600) // 60
+    msk_second = msk_total_seconds % 60
+
+    # Noon MSK is 12:00:00
+    noon_seconds = 12 * 3600
+
+    if msk_total_seconds < noon_seconds:
+        # Today's noon MSK is still in the future
+        pass
+    else:
+        # Today's noon MSK has passed (or is exactly now), go to next day
+        y, mo, d = _add_one_day(y, mo, d)
+
+    return f"{y:04d}-{mo:02d}-{d:02d}T12:00:00+03:00"
+```

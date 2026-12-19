@@ -1,0 +1,67 @@
+```python
+def trim_dialog(messages, budget) -> list:
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 0:
+        return []
+
+    valid = []
+    for msg in messages:
+        if not isinstance(msg, dict):
+            continue
+        if 'role' not in msg or 'content' not in msg:
+            continue
+        if msg['role'] not in ('system', 'developer', 'user', 'assistant', 'tool'):
+            continue
+        if not isinstance(msg['content'], str):
+            continue
+        valid.append({'role': msg['role'], 'content': msg['content']})
+
+    if not valid:
+        return []
+
+    sys_dev = [m for m in valid if m['role'] in ('system', 'developer')]
+    sys_dev_cost = sum(len(m['content']) for m in sys_dev)
+
+    last_user_idx = -1
+    for i in range(len(valid) - 1, -1, -1):
+        if valid[i]['role'] == 'user':
+            last_user_idx = i
+            break
+
+    if last_user_idx == -1:
+        return [dict(m) for m in sys_dev]
+
+    current_turn = [dict(m) for m in valid[last_user_idx:]]
+    current_cost = sum(len(m['content']) for m in current_turn)
+
+    pre_user = [m for m in valid[:last_user_idx] if m['role'] not in ('system', 'developer')]
+
+    turns = []
+    current_turn_msgs = []
+    for m in pre_user:
+        if m['role'] == 'user':
+            if current_turn_msgs:
+                turns.append(current_turn_msgs)
+            current_turn_msgs = [m]
+        else:
+            if current_turn_msgs:
+                current_turn_msgs.append(m)
+    if current_turn_msgs:
+        turns.append(current_turn_msgs)
+
+    remaining = budget - sys_dev_cost - current_cost
+    selected = []
+    for i in range(len(turns) - 1, -1, -1):
+        cost = sum(len(m['content']) for m in turns[i])
+        if cost <= remaining:
+            remaining -= cost
+            selected.insert(0, turns[i])
+        else:
+            break
+
+    result = [dict(m) for m in sys_dev]
+    for turn in selected:
+        for m in turn:
+            result.append(dict(m))
+    result.extend(current_turn)
+    return result
+```

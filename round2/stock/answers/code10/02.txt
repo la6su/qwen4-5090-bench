@@ -1,0 +1,53 @@
+def validate_call(payload, project) -> bool:
+    if not isinstance(project, str) or len(project) < 1:
+        return False
+    for ch in project:
+        if ord(ch) < 32 or ord(ch) == 127:
+            return False
+
+    if not isinstance(payload, dict):
+        return False
+    if set(payload.keys()) != {"tool_call"}:
+        return False
+
+    tool_call = payload["tool_call"]
+    if not isinstance(tool_call, dict):
+        return False
+    if set(tool_call.keys()) != {"calls"}:
+        return False
+
+    calls = tool_call["calls"]
+    if not isinstance(calls, list) or len(calls) != 1:
+        return False
+
+    call = calls[0]
+    if not isinstance(call, dict):
+        return False
+    if set(call.keys()) != {"name", "arguments"}:
+        return False
+
+    if call["name"] != "mcp__macmcp__call_mac_tool":
+        return False
+
+    arguments = call["arguments"]
+    if not isinstance(arguments, dict):
+        return False
+    if set(arguments.keys()) != {"server", "tool", "arguments"}:
+        return False
+
+    if arguments["server"] != "homelab":
+        return False
+    if arguments["tool"] != "project_search":
+        return False
+
+    inner = arguments["arguments"]
+    if not isinstance(inner, dict):
+        return False
+    if set(inner.keys()) != {"query"}:
+        return False
+
+    query = inner["query"]
+    if not isinstance(query, str):
+        return False
+
+    return query == "recall " + project

@@ -1,0 +1,39 @@
+```python
+from fractions import Fraction
+
+
+def rrf(rankings, k, limit):
+    if not isinstance(rankings, list):
+        return None
+    for ranking in rankings:
+        if not isinstance(ranking, list):
+            return None
+        for item in ranking:
+            if not isinstance(item, str):
+                return None
+    if not isinstance(k, int) or isinstance(k, bool) or k < 1:
+        return None
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+        return None
+
+    scores = {}
+    first_seen = {}
+    order = 0
+
+    for ranking in rankings:
+        seen_in_list = set()
+        rank = 0
+        for doc in ranking:
+            if doc in seen_in_list:
+                continue
+            seen_in_list.add(doc)
+            rank += 1
+            if doc not in scores:
+                scores[doc] = Fraction(0)
+                first_seen[doc] = order
+                order += 1
+            scores[doc] += Fraction(1, k + rank)
+
+    result = sorted(scores.items(), key=lambda x: (-x[1], first_seen[x[0]]))
+    return [doc for doc, _ in result[:limit]]
+```

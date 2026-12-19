@@ -1,0 +1,35 @@
+def merge_clips(clips, gap):
+    if isinstance(gap, bool) or not isinstance(gap, (int, float)):
+        return []
+    if gap < 0:
+        return []
+
+    valid = []
+    for c in clips:
+        if not isinstance(c, dict):
+            continue
+        if "start" not in c or "end" not in c:
+            continue
+        s = c["start"]
+        e = c["end"]
+        if isinstance(s, bool) or isinstance(e, bool):
+            continue
+        if not isinstance(s, (int, float)) or not isinstance(e, (int, float)):
+            continue
+        if s >= e:
+            continue
+        valid.append((s, e))
+
+    if not valid:
+        return []
+
+    valid.sort(key=lambda x: (x[0], x[1]))
+
+    result = [[valid[0][0], valid[0][1]]]
+    for s, e in valid[1:]:
+        if s - result[-1][1] <= gap:
+            result[-1][1] = max(result[-1][1], e)
+        else:
+            result.append([s, e])
+
+    return result

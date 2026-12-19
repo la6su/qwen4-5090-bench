@@ -1,0 +1,41 @@
+{
+  "ticket": "G10",
+  "name": "04",
+  "started_at_utc": "2026-12-19T18:27:36.212+00:00",
+  "model": "qwen4-35b-a3b-qengine",
+  "http_status": 200,
+  "finish_reason": "stop",
+  "error": null,
+  "wall_ms": 1260.633,
+  "ttft_ms": 29.213,
+  "usage": {
+    "prompt_tokens": 126,
+    "completion_tokens": 343,
+    "total_tokens": 469,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "prompt_tokens": 126,
+  "completion_tokens": 343,
+  "effective_tps": 272.086,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 126,
+    "prompt_ms": 21.874,
+    "prompt_per_token_ms": 0.174,
+    "prompt_per_second": 5760.15,
+    "predicted_n": 343,
+    "predicted_ms": 1231.344,
+    "predicted_per_token_ms": 3.59,
+    "predicted_per_second": 278.56,
+    "ttft_s": 0.027,
+    "tok_s": 278.56,
+    "draft_n": 580,
+    "draft_n_accepted": 49
+  },
+  "sha256_request_body_without_model": "0524376743d8aad8f7c98249948c455f7ce5c785128273dd0e756db5b07b8d13",
+  "sha256_response": "f5c38c30069e9cb83c07a9d94ee2343d1ad557ac15c8c6cb9ae342b561da1bed",
+  "content_chars": 1414,
+  "reasoning_chars": 0
+}

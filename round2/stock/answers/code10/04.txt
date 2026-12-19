@@ -1,0 +1,46 @@
+```python
+def pick_job(jobs, now) -> str | None:
+    if not isinstance(jobs, list):
+        return None
+    if isinstance(now, bool) or not isinstance(now, int):
+        return None
+
+    valid_kinds = {"failover", "interactive", "background"}
+    valid_statuses = {"queued", "running", "cancelled"}
+
+    for event in jobs:
+        if not isinstance(event, dict):
+            return None
+        if set(event.keys()) != {"id", "kind", "status", "not_before"}:
+            return None
+        if not isinstance(event["id"], str) or event["id"] == "":
+            return None
+        if not isinstance(event["kind"], str) or event["kind"] not in valid_kinds:
+            return None
+        if not isinstance(event["status"], str) or event["status"] not in valid_statuses:
+            return None
+        if isinstance(event["not_before"], bool) or not isinstance(event["not_before"], int):
+            return None
+
+    # Determine state of each job by last event per id
+    state = {}  # id -> (kind, status, not_before)
+    first_seen = {}  # id -> first index in jobs
+    for i, event in enumerate(jobs):
+        jid = event["id"]
+        if jid not in first_seen:
+            first_seen[jid] = i
+        state[jid] = (event["kind"], event["status"], event["not_before"])
+
+    priority = {"failover": 0, "interactive": 1, "background": 2}
+
+    candidates = []
+    for jid, (kind, status, not_before) in state.items():
+        if status == "queued" and not_before <= now:
+            candidates.append((priority[kind], first_seen[jid], jid))
+
+    if not candidates:
+        return None
+
+    candidates.sort()
+    return candidates[0][2]
+```

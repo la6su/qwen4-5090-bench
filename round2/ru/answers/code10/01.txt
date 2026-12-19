@@ -1,0 +1,74 @@
+def pick_route(status) -> str:
+    if not isinstance(status, dict):
+        return "unavailable"
+    if set(status.keys()) != {"gate", "routes"}:
+        return "unavailable"
+    gate = status["gate"]
+    routes = status["routes"]
+    if not isinstance(gate, bool):
+        return "unavailable"
+    if not isinstance(routes, list):
+        return "unavailable"
+
+    valid_aliases = {
+        "compact": (None, "q4-compact"),
+        "basalt": (None, "q4-balanced"),
+    }
+
+    if gate:
+        order = ["basalt", "compact"]
+    else:
+        order = ["compact"]
+
+    candidates = []
+    seen_ids = set()
+
+    for r in routes:
+        if not isinstance(r, dict):
+            continue
+        if set(r.keys()) != {"id", "alias", "loaded", "gpu_busy", "enabled"}:
+            continue
+        rid = r["id"]
+        alias = r["alias"]
+        loaded = r["loaded"]
+        gpu_busy = r["gpu_busy"]
+        enabled = r["enabled"]
+
+        if not isinstance(rid, str):
+            continue
+        if rid not in ("compact", "basalt"):
+            continue
+        if not (alias is None or isinstance(alias, str)):
+            continue
+        if not isinstance(loaded, bool):
+            continue
+        if not isinstance(gpu_busy, bool):
+            continue
+        if not isinstance(enabled, bool):
+            continue
+
+        allowed_aliases = valid_aliases[rid]
+        if alias not in allowed_aliases:
+            continue
+
+        if not enabled:
+            continue
+        if not loaded:
+            continue
+
+        if rid not in order:
+            continue
+        if rid in seen_ids:
+            continue
+
+        seen_ids.add(rid)
+        candidates.append((rid, gpu_busy))
+
+    if not candidates:
+        return "unavailable"
+
+    for rid, gpu_busy in candidates:
+        if not gpu_busy:
+            return rid
+
+    return "gpu_busy"
